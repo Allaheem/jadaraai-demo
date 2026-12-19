@@ -1,0 +1,106 @@
+// Sample data shared by all three platforms (fictional people and records).
+function ymd(off){const d=new Date();d.setDate(d.getDate()+(off||0));return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function seed(){
+const S={v:2,
+semester:{name:'First Semester 2026/2027',reg:true,addDrop:true,withdraw:false,gradeDeadline:ymd(20),aiExamMode:'Off during exams'},
+admins:[{id:'A1',name:'Dr. Lina Haddad',role:'Registrar (Admission & Registration)'},{id:'A2',name:'Dr. Khaled Momani',role:'Dean, Faculty of IT'},{id:'A3',name:'Dr. Samer Obeidat',role:'Head, Robotics & AI Department'}],
+faculty:[
+ {id:'F1',name:'Dr. Omar Khalil',rank:'Associate Professor',dept:'Robotics & AI',office:'IT-214',email:'o.khalil@uni.example'},
+ {id:'F2',name:'Dr. Rana Saleh',rank:'Assistant Professor',dept:'Robotics & AI',office:'IT-220',email:'r.saleh@uni.example'},
+ {id:'F3',name:'Dr. Ahmad Nasser',rank:'Professor',dept:'Computer Science',office:'IT-105',email:'a.nasser@uni.example'}],
+students:[
+ {id:'202310001',name:'Lina Al-Masri',program:'Robotics & AI',level:3,adviser:'F1',status:'Regular',phone:'0790000001',email:'202310001@std.example',lang:'English'},
+ {id:'202310002',name:'Yousef Haddad',program:'Robotics & AI',level:3,adviser:'F1',status:'Regular',phone:'0790000002',email:'202310002@std.example',lang:'Arabic'},
+ {id:'202310003',name:'Sara Obeidat',program:'Robotics & AI',level:3,adviser:'F2',status:'Regular',phone:'0790000003',email:'202310003@std.example',lang:'Arabic'},
+ {id:'202310004',name:'Hamza Qasem',program:'Robotics & AI',level:3,adviser:'F2',status:'Academic probation',phone:'0790000004',email:'202310004@std.example',lang:'Arabic'},
+ {id:'202210005',name:'Noor Al-Zoubi',program:'Robotics & AI',level:4,adviser:'F1',status:'Regular',phone:'0790000005',email:'202210005@std.example',lang:'English'},
+ {id:'202310006',name:'Ali Shdeifat',program:'Computer Science',level:3,adviser:'F3',status:'Regular',phone:'0790000006',email:'202310006@std.example',lang:'Arabic'}],
+courses:[
+ {code:'RAI201',name:'Introduction to Robotics',ch:3,pre:[]},
+ {code:'MATH201',name:'Linear Algebra',ch:3,pre:[]},
+ {code:'CS250',name:'Data Structures',ch:3,pre:[]},
+ {code:'RAI210',name:'Robot Kinematics',ch:3,pre:['RAI201','MATH201']},
+ {code:'RAI301',name:'AI for Robotics',ch:3,pre:['RAI201','CS250']},
+ {code:'RAI305',name:'Computer Vision',ch:3,pre:['MATH201']},
+ {code:'RAI320',name:'Machine Learning',ch:3,pre:['MATH201','CS250']},
+ {code:'RAI410',name:'Robot Path Planning',ch:3,pre:['RAI301']},
+ {code:'RAI499',name:'Graduation Project',ch:3,pre:['RAI301','RAI210']}],
+planReq:132,
+rooms:['IT-101','IT-102','IT-Lab1','IT-Lab2','B-201'],
+sections:[
+ {id:'S1',course:'RAI301',no:1,fac:'F1',days:['Sun','Tue'],time:'10:00',end:'11:30',room:'IT-101',cap:30},
+ {id:'S2',course:'RAI301',no:2,fac:'F1',days:['Mon','Wed'],time:'12:00',end:'13:30',room:'IT-101',cap:30},
+ {id:'S3',course:'RAI305',no:1,fac:'F2',days:['Sun','Tue'],time:'12:00',end:'13:30',room:'IT-Lab1',cap:25},
+ {id:'S4',course:'RAI210',no:1,fac:'F2',days:['Mon','Wed'],time:'10:00',end:'11:30',room:'IT-102',cap:30},
+ {id:'S5',course:'RAI320',no:1,fac:'F3',days:['Sun','Tue','Thu'],time:'08:30',end:'09:30',room:'B-201',cap:35},
+ {id:'S6',course:'RAI410',no:1,fac:'F1',days:['Thu'],time:'11:00',end:'14:00',room:'IT-Lab2',cap:20},
+ {id:'S7',course:'RAI499',no:1,fac:'F2',days:['Wed'],time:'15:00',end:'16:30',room:'IT-102',cap:15}],
+enroll:[['202310001','S1'],['202310001','S3'],['202310001','S5'],['202310002','S1'],['202310002','S4'],['202310003','S1'],['202310003','S3'],['202310004','S2'],['202310004','S4'],['202210005','S2'],['202210005','S6'],['202310006','S5'],['202310006','S3']],
+completed:{
+ '202310001':[['RAI201','A-'],['MATH201','B+'],['CS250','A'],['UNI101','A'],['UNI102','B+'],['ENG101','A-']],
+ '202310002':[['RAI201','B'],['MATH201','B-'],['CS250','C+'],['UNI101','B']],
+ '202310003':[['RAI201','A'],['MATH201','A'],['CS250','B+'],['UNI101','A']],
+ '202310004':[['RAI201','D+'],['MATH201','C-'],['CS250','F'],['UNI101','C']],
+ '202210005':[['RAI201','A'],['MATH201','A-'],['CS250','A'],['RAI301','B+'],['RAI210','A-'],['RAI305','B+'],['UNI101','A']],
+ '202310006':[['MATH201','B'],['CS250','A-'],['UNI101','B+']]},
+priorCH:{'202310001':63,'202310002':54,'202310003':60,'202310004':48,'202210005':123,'202310006':57},
+materials:[
+ {id:'M1',sec:'S1',title:'Lecture 3: Search Algorithms (BFS, DFS, UCS)',type:'Lecture slides',week:3,date:ymd(-9),file:'L3_search.pdf'},
+ {id:'M2',sec:'S1',title:'Lecture 4: A* and Heuristic Functions',type:'Lecture slides',week:4,date:ymd(-2),file:'L4_astar.pdf'},
+ {id:'M3',sec:'S3',title:'Lecture 5: Edge Detection',type:'Lecture slides',week:5,date:ymd(-4),file:'CV_L5_edges.pdf'},
+ {id:'M4',sec:'S5',title:'Linear Regression notebook',type:'Code / dataset',week:4,date:ymd(-6),file:'linreg.ipynb'}],
+assignments:[
+ {id:'H1',sec:'S1',title:'Homework 2: A* on a grid map',desc:'Implement A* for the attached 10×10 grid and explain your heuristic. Submit one PDF with code screenshots and answers.',marks:10,due:ymd(3),ai:'Guided',late:'Not allowed',types:'pdf,docx,jpg,png,zip'},
+ {id:'H2',sec:'S3',title:'Lab 3: Sobel and Canny',desc:'Apply Sobel and Canny to three images and compare.',marks:5,due:ymd(6),ai:'Hints only',late:'Allowed with 10% penalty',types:'pdf,zip'},
+ {id:'H3',sec:'S1',title:'Homework 1: BFS vs UCS',desc:'Trace BFS and UCS on the given graph.',marks:5,due:ymd(-5),ai:'Full explanation',late:'Not allowed',types:'pdf'}],
+submissions:[
+ {id:'U1',aid:'H3',sid:'202310001',file:'hw1_202310001.pdf',time:ymd(-6)+' 21:14',receipt:'RCPT-7F21A',score:4.5,feedback:'Clear trace; cost table missing one step.',released:true},
+ {id:'U2',aid:'H3',sid:'202310002',file:'hw1_202310002.pdf',time:ymd(-5)+' 23:40',receipt:'RCPT-7F22C',score:null,feedback:'',released:false},
+ {id:'U3',aid:'H3',sid:'202310003',file:'hw1_202310003.pdf',time:ymd(-7)+' 18:02',receipt:'RCPT-7F18B',score:5,feedback:'Excellent.',released:true}],
+marks:{S1:{'202310001':{first:17,second:null,cw:4.5,final:null},'202310002':{first:12,second:null,cw:null,final:null},'202310003':{first:19,second:null,cw:5,final:null}},
+ S2:{'202310004':{first:9,second:11,cw:10,final:21},'202210005':{first:18,second:17,cw:18,final:36}}},
+gradeStatus:{S1:'Not submitted',S2:'Submitted',S3:'Not submitted',S4:'Not submitted',S5:'Not submitted',S6:'Not submitted',S7:'Not submitted'},
+gradeNotes:{},
+published:{},
+attendance:[
+ {sec:'S1',date:ymd(-7),rec:{'202310001':'P','202310002':'A','202310003':'P'}},
+ {sec:'S1',date:ymd(-5),rec:{'202310001':'P','202310002':'A','202310003':'P'}},
+ {sec:'S1',date:ymd(-2),rec:{'202310001':'L','202310002':'A','202310003':'P'}},
+ {sec:'S2',date:ymd(-6),rec:{'202310004':'A','202210005':'P'}},
+ {sec:'S2',date:ymd(-1),rec:{'202310004':'A','202210005':'P'}},
+ {sec:'S4',date:ymd(-1),rec:{'202310002':'P','202310004':'A'}}],
+excuses:[{id:'E1',sid:'202310002',sec:'S1',date:ymd(-5),reason:'Medical appointment',file:'medical_report.pdf',status:'Pending'}],
+makeups:[{id:'K1',sid:'202310004',sec:'S2',exam:'First exam',reason:'Hospitalised on exam day',file:'hospital_letter.pdf',status:'Recommended by instructor',date:null}],
+office:[{id:'O1',fac:'F1',day:'Mon',time:'09:00',booked:null,topic:''},{id:'O2',fac:'F1',day:'Mon',time:'09:30',booked:'202310002',topic:'Homework 1 grade'},{id:'O3',fac:'F2',day:'Tue',time:'14:00',booked:null,topic:''},{id:'O4',fac:'F3',day:'Wed',time:'11:00',booked:null,topic:''}],
+plans:[{id:'P1',sid:'202310002',courses:['RAI305','RAI320'],status:'Pending adviser',note:''}],
+requests:[
+ {id:'R1',sid:'202310001',type:'Enrolment certificate',details:'For a scholarship application',office:'Admission & Registration',status:'Submitted',created:ymd(-1),hist:[[ymd(-1),'Submitted']]},
+ {id:'R2',sid:'202310004',type:'Complaint',details:'The lab computers in IT-Lab1 are slow during the CV lab.',office:'Student Affairs',status:'Under review',created:ymd(-4),hist:[[ymd(-4),'Submitted'],[ymd(-3),'Under review']]}],
+docs:[{code:'DOC-4K9Q2',sid:'202210005',type:'Transcript (official)',date:ymd(-10)}],
+announcements:[
+ {id:'N1',from:'Administration',aud:'All',title:'Midterm exam timetable published',body:'The midterm timetable is now available in the Exams section.',date:ymd(-3)},
+ {id:'N2',from:'Dr. Omar Khalil',aud:'S1',title:'Lecture moved to IT-Lab2 on Tuesday',body:'Bring your laptops for the A* lab.',date:ymd(-1)}],
+notif:[
+ {to:'S:202310001',text:'New file in AI for Robotics: Lecture 4: A* and Heuristic Functions',date:ymd(-2),read:false},
+ {to:'S:202310001',text:'Your grade for Homework 1: BFS vs UCS has been released (4.5/5).',date:ymd(-3),read:false},
+ {to:'S:202310001',text:'Homework 2: A* on a grid map is due in 3 days.',date:ymd(0),read:false},
+ {to:'F:F1',text:'New absence excuse from Yousef Haddad (AI for Robotics, section 1).',date:ymd(-1),read:false},
+ {to:'A',text:'Dr. Omar Khalil submitted final grades for RAI301 section 2.',date:ymd(-1),read:false}],
+fin:{
+ '202310001':{charges:[['Tuition: 9 credit hours × 65 JD',585],['Registration and services fee',60]],pay:[[ymd(-30),300,'PAY-11823']],sch:['Merit scholarship',25],hold:false},
+ '202310002':{charges:[['Tuition: 6 credit hours × 65 JD',390],['Registration and services fee',60]],pay:[[ymd(-28),450,'PAY-11801']],sch:null,hold:false},
+ '202310003':{charges:[['Tuition: 6 credit hours × 65 JD',390],['Registration and services fee',60]],pay:[],sch:['Siblings discount',10],hold:false},
+ '202310004':{charges:[['Tuition: 6 credit hours × 65 JD',390],['Registration and services fee',60]],pay:[[ymd(-20),100,'PAY-11910']],sch:null,hold:true},
+ '202210005':{charges:[['Tuition: 6 credit hours × 65 JD',390],['Registration and services fee',60]],pay:[[ymd(-25),450,'PAY-11850']],sch:null,hold:false},
+ '202310006':{charges:[['Tuition: 6 credit hours × 65 JD',390],['Registration and services fee',60]],pay:[[ymd(-15),200,'PAY-11990']],sch:null,hold:false}},
+exams:[
+ {id:'X1',course:'RAI301',type:'Midterm',date:ymd(8),time:'10:00',hall:'Hall A',inv:'F2'},
+ {id:'X2',course:'RAI305',type:'Midterm',date:ymd(9),time:'12:00',hall:'Hall B',inv:'F1'},
+ {id:'X3',course:'RAI320',type:'Midterm',date:ymd(10),time:'09:00',hall:'Hall A',inv:'F2'}],
+leaves:[{id:'L1',fac:'F2',type:'Conference leave',from:ymd(14),to:ymd(16),status:'Pending'}],
+evals:[{sec:'S2',rating:4,comment:'Clear explanations.'},{sec:'S4',rating:5,comment:'Great labs.'}],
+msgs:[],
+audit:[[ymd(-1)+' 09:12','Dr. Omar Khalil','Submitted final grades: RAI301-2'],[ymd(-2)+' 11:40','Dr. Lina Haddad','Opened add/drop window']],
+qr:null
+};
+return S}
