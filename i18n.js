@@ -1013,7 +1013,7 @@ const AR=new Map(parse(AR_SRC).concat(parse(AR_SRC2)));
 const ENT=parse(AR_ENT).concat(parse(AR_SRC).filter(([e])=>e.length>=14&&!/[.?]$/.test(e)));
 ENT.sort((a,b)=>b[0].length-a[0].length);
 const ENTMAP=new Map(ENT.map(([e,a])=>[e,a]));
-const ENTRE=new RegExp('(?<![A-Za-z])('+ENT.map(([e])=>e.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![A-Za-z])','g');
+const ENTRE=new RegExp('(^|[^A-Za-z])('+ENT.map(([e])=>e.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![A-Za-z])','g');
 const CACHE=new Map();
 function tr(s){
  if(LANG!=='ar')return s;
@@ -1021,7 +1021,7 @@ function tr(s){
  if(CACHE.has(k))return s.replace(k,CACHE.get(k));
  let out=AR.get(k);
  if(out==null){for(const [re,tp] of PAT){const m=k.match(re);if(m){out=typeof tp==='function'?tp(m):tp.replace(/\$(\d)/g,(_,n)=>m[n]==null?'':tr(m[n]).trim());break}}}
- if(out==null){out=k.replace(ENTRE,m=>ENTMAP.get(m)??m);POST.forEach(([re,tp])=>{out=out.replace(re,tp)});
+ if(out==null){out=k.replace(ENTRE,(m,p,w)=>p+(ENTMAP.get(w)??w));POST.forEach(([re,tp])=>{out=out.replace(re,tp)});
   out=out.replace(/^(\d+) h$/,'$1 ساعة').replace(/^(.+?) · Level (\d)$/,'$1 · المستوى $2').replace(/ & /g,' و ').replace(/^Hello (.+?)\. /,'مرحبًا $1. ').replace(/sections, students, submissions or grading/,'شعبك وطلابك والتسليمات والتصحيح').replace(/courses, deadlines, grades, fees or university procedures/,'موادك ومواعيدك وعلاماتك ورسومك وإجراءات الجامعة').replace(/university data, requests and reports/,'بيانات الجامعة والطلبات والتقارير')}
  CACHE.set(k,out);return s.replace(k,out);
 }
