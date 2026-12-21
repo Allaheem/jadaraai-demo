@@ -291,3 +291,16 @@ th{background:rgba(10,10,10,.035)!important}td{border-bottom-color:rgba(10,10,10
 .askbar .mic svg{width:18px;height:18px}.askbar .mic.rec{background:#0a0a0a!important;color:#fff!important;animation:micp 1.2s ease-in-out infinite}
 @keyframes micp{50%{box-shadow:0 0 0 6px rgba(10,10,10,.12)}}
 .acard .row.sp{margin-bottom:2px}
+/* attachments and files */
+.attrow{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.attc{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:4px 6px 4px 8px;font-size:12.5px;background:#fff;max-width:240px}
+.attc img{width:28px;height:28px;object-fit:cover;border-radius:6px}.attc svg{width:16px;height:16px;flex:none}
+.attc span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.attc small{color:var(--mute);white-space:nowrap}
+.attc .ib{width:22px;height:22px;min-height:22px;padding:0;border:0;background:none;font-size:15px;line-height:1}
+.matt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.matt img{max-width:200px;max-height:160px;border-radius:10px;display:block}
+.msg.u .attc{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:inherit}.msg.u .attc small{color:inherit;opacity:.7}
+.fchip{display:flex;align-items:center;gap:10px;margin-top:8px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff;white-space:normal}
+.fchip svg{width:20px;height:20px;flex:none}.fchip span{flex:1;display:flex;flex-direction:column;min-width:0}.fchip small{color:var(--mute)}
+.fchip button svg,.frow .ib svg{width:16px;height:16px}
+.frow{display:flex;align-items:center;gap:10px}.frow>img{width:34px;height:34px;object-fit:cover;border-radius:8px}.frow>svg{width:20px;height:20px;flex:none}
+.frow b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
