@@ -304,3 +304,7 @@ th{background:rgba(10,10,10,.035)!important}td{border-bottom-color:rgba(10,10,10
 .fchip button svg,.frow .ib svg{width:16px;height:16px}
 .frow{display:flex;align-items:center;gap:10px}.frow>img{width:34px;height:34px;object-fit:cover;border-radius:8px}.frow>svg{width:20px;height:20px;flex:none}
 .frow b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* real university logo in the platform header (web sidebar + mobile top bar) */
+.brand i{width:34px!important;height:30px!important;background:url(logo.png) center/contain no-repeat!important;border-radius:0!important;box-shadow:none!important}
+.brand i::after{display:none!important}
+.phone .brand i{width:28px!important;height:24px!important}
