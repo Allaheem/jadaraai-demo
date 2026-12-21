@@ -1,5 +1,6 @@
 // Administration platform
 NAV.admin=[
+ ['ai','Assistant',()=>chatView('Assistant','Ask about live university data, reports and requests',['How many students are on probation?','Which sections have not submitted grades?','Summarise open requests','Which students have a financial hold?']),'chat','Assistant'],
  ['dash','Dashboard',aDash,'home','Home'],
  ['students','Students & admission',aStudents,'book','Students'],
  ['structure','Courses & study plans',aStructure],
@@ -14,7 +15,6 @@ NAV.admin=[
  ['staff','Staff & leave',aStaff],
  ['announce','Announcements',aAnnounce],
  ['security','Users, roles & audit',aSecurity],
- ['ai','AI assistant',()=>chatView('AI assistant','Ask about live university data, reports and requests',['How many students are on probation?','Which sections have not submitted grades?','Summarise open requests','Which students have a financial hold?']),'chat','Assistant'],
  ['notif','Notifications',notifView]];
 
 function aDash(){

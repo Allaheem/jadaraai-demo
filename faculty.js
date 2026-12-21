@@ -1,5 +1,6 @@
 // Faculty platform
 NAV.faculty=[
+ ['ai','Assistant',()=>chatView('Assistant','Ask about your sections, students and submissions',['Who has not submitted Homework 2?','Who is at risk in my sections?','Summarise attendance in RAI301-1','Draft 5 quiz questions on A*']),'chat','Assistant'],
  ['dash','Home',fDash,'home','Home'],
  ['sections','My sections',fSections,'book','Sections'],
  ['content','Publish content',fContent],
@@ -14,7 +15,6 @@ NAV.faculty=[
  ['analytics','Analytics',fAnalytics],
  ['schedule','Schedule & exams',fSchedule],
  ['frequests','My requests',fRequests],
- ['ai','AI assistant',()=>chatView('AI assistant','Ask about your sections, students and submissions',['Who has not submitted Homework 2?','Who is at risk in my sections?','Summarise attendance in RAI301-1','Draft 5 quiz questions on A*']),'chat','Assistant'],
  ['notif','Notifications',notifView]];
 const mySecs=()=>facSecs(U.user);const mySecIds=()=>mySecs().map(s=>s.id);
 const asg=id=>S.assignments.find(a=>a.id===id);

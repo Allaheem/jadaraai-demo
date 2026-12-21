@@ -168,12 +168,12 @@ function chatView(title,sub){
  const k=U.plat+U.user;const h=U.chat[k]||(U.chat[k]=[{r:'b',t:'Hello '+who().name.split(' ').slice(0,2).join(' ')+'. Ask me anything about your '+(U.plat==='student'?'courses, deadlines, grades, fees or university procedures':U.plat==='faculty'?'sections, students, submissions or grading':'university data, requests and reports')+', in Arabic or English.'}]);
  INS=insights();const tools=TOOLS[U.plat].filter(t=>t.ok(rolesOf()));
  return head(title,U.plat==='admin'?'An agent that works inside the system, within the permissions of '+who().role:'An agent that works inside the system, within your permissions')+
- '<div class="agrid"><div class="card"><div class="chat" id="chatbox">'+h.map((m,i)=>m.r==='a'?actCard(m,i):'<div class="msg '+m.r+'">'+esc(i===0?tr(m.t):m.t)+'</div>').join('')+'</div><div class="chips" style="margin:12px 0">'+AGCHIPS[U.plat].map(c=>'<button data-act="ask" data-q="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div><form data-form="ask" class="row"><input name="q" id="askq" placeholder="Type a question or a task… (Arabic or English)" autocomplete="off" style="flex:1 1 200px"><button>Send</button></form><p class="small mute" style="margin:8px 0 0">Nothing changes until you confirm. Every action is checked against your permissions and written to the audit log.</p></div>'+
+ '<div class="agrid"><div class="card"><div class="chat" id="chatbox">'+h.map((m,i)=>m.r==='a'?actCard(m,i):'<div class="msg '+m.r+'">'+esc(i===0?tr(m.t):m.t)+'</div>').join('')+'</div><div class="chips" style="margin:12px 0">'+AGCHIPS[U.plat].map(c=>'<button data-act="ask" data-q="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div><form data-form="ask" class="row askbar"><button type="button" class="ghost mic" data-act="mic" aria-label="Voice input" title="Voice input">'+ico('mic')+'</button><input name="q" id="askq" placeholder="Type or speak a request… (Arabic or English)" autocomplete="off" style="flex:1 1 200px"><button>Send</button></form><p class="small mute" style="margin:8px 0 0">Nothing changes until you confirm. Every action is checked against your permissions and written to the audit log. The classic pages are still in the menu.</p></div>'+
  '<div class="aside">'+insightCard(INS,8)+'<div class="card"><h3>What the agent can do here</h3><div class="list">'+tools.map(t=>'<div class="small"><b>'+esc(t.l)+'</b><div class="mute">'+esc(t.d)+'</div></div>').join('')+'</div></div></div></div>'}
-function actCard(m,i){const t=TOOLS[U.plat].find(x=>x.n===m.tool);return '<div class="acard'+(m.state!=='pending'?' done':'')+'"><div class="small mute">Action prepared by the AI agent</div><b>'+esc(t?t.l:m.tool)+'</b>'+table(['Field','Value'],(m.rows||[]).map(r=>[esc(r[0]),esc(r[1])]),'')+
+function actCard(m,i){const t=TOOLS[U.plat].find(x=>x.n===m.tool);const st=m.err&&m.state==='pending'?pill('Cannot run','bad'):m.state==='pending'?pill('Awaiting your confirmation','warn'):m.state==='done'?pill('Done','ok'):pill('Cancelled','');return '<div class="acard'+(m.state!=='pending'?' done':'')+'"><div class="row sp" style="align-items:center"><div class="small mute">Action prepared by the AI agent</div>'+st+'</div><b>'+esc(t?t.l:m.tool)+'</b>'+table(['Field','Value'],(m.rows||[]).map(r=>[esc(r[0]),esc(r[1])]),'')+
  (m.err?'<div class="note small" style="margin-top:8px"><b>Cannot run:</b> '+esc(m.err)+'</div>':'')+
  (m.state==='pending'&&!m.err?'<div class="row" style="margin-top:10px"><button class="sm" data-act="agentOk" data-i="'+i+'">Confirm and run</button><button class="ghost sm" data-act="agentNo" data-i="'+i+'">Cancel</button></div>':'')+
- (m.state==='done'?'<div style="margin-top:8px">'+pill('Done','ok')+' <span class="small">'+esc(m.result||'')+'</span></div>':m.state==='cancelled'?'<div style="margin-top:8px">'+pill('Cancelled','')+'</div>':'')+'</div>'}
+ (m.state==='done'?'<div class="small" style="margin-top:8px;color:var(--ok,#15803d)">'+esc(tr(m.result||'Done'))+'</div>':'')+'</div>'}
 function propose(tool,args){const k=U.plat+U.user;const t=TOOLS[U.plat].find(x=>x.n===tool);
  if(!t){U.chat[k].push({r:'b',t:'That action is not available on this platform.'});return}
  if(!t.ok(rolesOf())){U.chat[k].push({r:'a',tool,rows:[['Your role',U.plat==='admin'?who().role:U.plat]],err:'Your role does not have permission for this action',state:'pending'});return}
@@ -238,3 +238,13 @@ function localPlan(q){q=q.replace(/[\u064B-\u0652]/g,'');const T=x=>LANG==='ar'?
   if(A(/pay|ادفع|أدفع|دفع/))return {reply:'',action:{tool:'pay',args:{amount:num}}};
  }
  return {reply:localAnswer(q,AICTX[U.plat]())}}
+
+// Voice input (Web Speech API): Arabic uses ar-JO, English en-US.
+let REC=null;
+ACT.mic=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast(tr('Voice input is not supported in this browser'));return}
+ if(REC){REC.stop();return}
+ const r=new SR();r.lang=LANG==='ar'?'ar-JO':'en-US';r.interimResults=true;r.maxAlternatives=1;REC=r;
+ const b=document.querySelector('.mic');if(b)b.classList.add('rec');const i=$('askq');if(i)i.placeholder=tr('Listening…');
+ let txt='';r.onresult=e=>{txt=Array.from(e.results).map(x=>x[0].transcript).join(' ');const q=$('askq');if(q)q.value=txt};
+ r.onerror=()=>{};r.onend=()=>{REC=null;const b=document.querySelector('.mic');if(b)b.classList.remove('rec');if(txt.trim())ask(txt.trim())};
+ try{r.start()}catch(e){REC=null;toast(tr('Voice input is not supported in this browser'))}};

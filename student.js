@@ -1,5 +1,6 @@
 // Student platform
 NAV.student=[
+ ['ai','Assistant',()=>chatView('Assistant','Grounded in your courses and university rules',['What do I have today?','How many absences do I have?','Which assignments have I not submitted?','Explain A* simply in Arabic','What is my balance?']),'chat','Assistant'],
  ['dash','Home',sDash,'home','Home'],
  ['profile','Profile & digital ID',sProfile],
  ['register','Registration',sRegister],
@@ -13,7 +14,6 @@ NAV.student=[
  ['services','Services & requests',sServices],
  ['office','Advising & office hours',sOffice],
  ['eval','Course evaluation',sEval],
- ['ai','AI study assistant',()=>chatView('AI study assistant','Grounded in your courses and university rules',['What do I have today?','How many absences do I have?','Which assignments have I not submitted?','Explain A* simply in Arabic','What is my balance?']),'chat','Assistant'],
  ['notif','Notifications',notifView]];
 const me=()=>stu(U.user);
 const mySecsS=()=>secsOf(U.user);

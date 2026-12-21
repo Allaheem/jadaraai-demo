@@ -286,3 +286,8 @@ th{background:rgba(10,10,10,.035)!important}td{border-bottom-color:rgba(10,10,10
 .lhead h1{font-weight:400!important}
 
 .logo i{width:46px!important;height:40px!important;background:url(logo.png) center/contain no-repeat!important;border-radius:0!important}.logo i::after{display:none!important}
+/* assistant-first */
+.askbar{gap:8px;flex-wrap:nowrap}.askbar .mic{width:44px;min-width:44px;padding:0;display:grid;place-items:center;border-radius:999px}
+.askbar .mic svg{width:18px;height:18px}.askbar .mic.rec{background:#0a0a0a!important;color:#fff!important;animation:micp 1.2s ease-in-out infinite}
+@keyframes micp{50%{box-shadow:0 0 0 6px rgba(10,10,10,.12)}}
+.acard .row.sp{margin-bottom:2px}
