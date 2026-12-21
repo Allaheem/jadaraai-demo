@@ -241,10 +241,16 @@ function localPlan(q){q=q.replace(/[\u064B-\u0652]/g,'');const T=x=>LANG==='ar'?
 
 // Voice input (Web Speech API): Arabic uses ar-JO, English en-US.
 let REC=null;
-ACT.mic=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast(tr('Voice input is not supported in this browser'));return}
+const VMSG={blocked:'The microphone is blocked here. Allow it in the browser (the lock icon next to the address), or press Win+H on Windows and speak.',net:'Speech recognition is not available in this app or browser. Open the link in Chrome or Edge, or press Win+H on Windows to dictate.',nomic:'No microphone was found on this device.',none:'I did not hear anything. Press the mic and speak right away.'};
+function vmsg(k){const m=tr(VMSG[k]);toast(m);const h=U.chat&&U.chat[U.plat+U.user];if(h&&U.page==='ai'){h.push({r:'b',t:m});render();scrollChat()}}
+ACT.mic=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){vmsg('net');return}
  if(REC){REC.stop();return}
  const r=new SR();r.lang=LANG==='ar'?'ar-JO':'en-US';r.interimResults=true;r.maxAlternatives=1;REC=r;
  const b=document.querySelector('[data-act="mic"]');if(b)b.classList.add('rec');const i=$('askq');if(i)i.placeholder=tr('Listening…');
- let txt='';r.onresult=e=>{txt=Array.from(e.results).map(x=>x[0].transcript).join(' ');const q=$('askq');if(q)q.value=txt};
- r.onerror=()=>{};r.onend=()=>{REC=null;const b=document.querySelector('[data-act="mic"]');if(b)b.classList.remove('rec');if(txt.trim())ask(txt.trim())};
- try{r.start()}catch(e){REC=null;toast(tr('Voice input is not supported in this browser'))}};
+ let txt='',err='';r.onresult=e=>{txt=Array.from(e.results).map(x=>x[0].transcript).join(' ');const q=$('askq');if(q)q.value=txt};
+ // "network" is what the Claude desktop app and some Chromium builds return: the API exists but has no speech service behind it.
+ r.onerror=e=>{err=e.error||'error'};
+ r.onend=()=>{REC=null;const b=document.querySelector('[data-act="mic"]');if(b)b.classList.remove('rec');const q=$('askq');if(q)q.placeholder=tr('Type or speak a request… (Arabic or English)');
+  if(txt.trim()){ask(txt.trim());return}
+  vmsg({'not-allowed':'blocked','service-not-allowed':'blocked',network:'net','audio-capture':'nomic','language-not-supported':'net'}[err]||'none')};
+ try{r.start()}catch(e){REC=null;if(b)b.classList.remove('rec');vmsg('net')}};
