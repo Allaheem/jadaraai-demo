@@ -20,7 +20,8 @@ const secsOf=st=>S.enroll.filter(e=>e[0]===st).map(e=>sec(e[1])).filter(Boolean)
 const facSecs=f=>S.sections.filter(s=>s.fac===f);
 const W={first:20,second:20,cw:20,final:40};
 const total=m=>m?['first','second','cw','final'].reduce((a,k)=>a+(+m[k]||0),0):0;
-const SCALE=[[90,'A',4],[85,'A-',3.75],[80,'B+',3.5],[75,'B',3],[70,'B-',2.75],[65,'C+',2.5],[60,'C',2],[55,'C-',1.75],[52,'D+',1.5],[50,'D',1],[0,'F',0]];
+// Jadara University letter grades for bachelor students (since 2020/2021).
+const SCALE=[[95,'A+',4.2],[90,'A',4],[86,'A-',3.75],[81,'B+',3.5],[76,'B',3.25],[73,'B-',3],[69,'C+',2.75],[65,'C',2.5],[61,'C-',2.25],[57,'D+',2],[53,'D',1.75],[50,'D-',1.5],[0,'F',0.5]];
 const letter=t=>SCALE.find(x=>t>=x[0])[1];
 const pts=l=>(SCALE.find(x=>x[1]===l)||[0,0,0])[2];
 function gradesOf(st){const list=(S.completed[st]||[]).map(([c,g])=>({code:c,grade:g,ch:3}));Object.entries(S.published).forEach(([sid,map])=>{if(map[st])list.push({code:sec(sid).course,grade:map[st],ch:crs(sec(sid).course).ch,cur:true})});return list}

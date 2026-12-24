@@ -1,0 +1,101 @@
+// Interface text in Arabic and English.
+export const STR = {
+  ar: {
+    portal: { admin: 'منصة الإدارة', faculty: 'منصة الهيئة التدريسية', student: 'منصة الطالب' },
+    signin: 'تسجيل الدخول', username: 'اسم المستخدم أو الرقم الجامعي', password: 'كلمة المرور', enter: 'دخول',
+    wrong: 'اسم المستخدم أو كلمة المرور غير صحيحة', wrongPortal: 'هذا الحساب يتبع منصة أخرى: ', demo: 'حسابات تجريبية',
+    hello: 'أهلًا', ask: 'شو بتحب أعملك اليوم؟', askSub: 'اكتب أو احكِ طلبك، وأنا بجهّز كل شي. ما بتصير أي عملية إلا بعد ما تأكدها.',
+    placeholder: 'اكتب طلبك… مثلًا: بدي أرفع معدلي، شو أنزّل؟', send: 'إرسال', mic: 'تحدث', listening: 'عم بسمعك…',
+    speak: 'قراءة الردود بصوت', newChat: 'محادثة جديدة', chats: 'المحادثات', classic: 'الصفحات الكلاسيكية', pages: 'الصفحات', assistant: 'المساعد',
+    logout: 'خروج', confirm: 'تأكيد وتنفيذ', cancel: 'إلغاء', done: 'تم التنفيذ', cancelled: 'أُلغيت', failed: 'فشلت', pending: 'بانتظار تأكيدك',
+    thinking: 'عم بشتغل على طلبك…', error: 'صار خطأ', views: 'عرض البيانات', actions: 'العمليات', run: 'متابعة للمراجعة',
+    show: 'عرض', empty: 'لا توجد بيانات', notifications: 'الإشعارات', noVoice: 'المتصفح ما بيدعم الإدخال الصوتي. جرّب Chrome أو Edge، أو اضغط Win+H بويندوز واحكي.',
+    voiceBlocked: 'المايكروفون مسكّر لهاد الموقع. اسمح فيه من إعدادات المتصفح (رمز القفل جنب الرابط)، أو اضغط Win+H بويندوز واحكي.', voiceNet: 'التعرّف على الصوت مش متوفر هون. افتح الرابط بـ Chrome أو Edge، أو اضغط Win+H بويندوز واحكي وبيكتب عنك.', voiceNoMic: 'ما لقيت مايكروفون على الجهاز.', voiceNone: 'ما سمعت اشي. اضغط المايك واحكي بعدها مباشرة.',
+    yes: 'نعم', no: 'لا', review: 'راجع العملية', classicNote: 'نفس الصلاحيات ونفس التأكيد، بدون محادثة.', role: { registrar: 'المسجل', dean: 'العميد', head: 'رئيس القسم' },
+    chooseLang: 'English', install: 'لتثبيت التطبيق على الموبايل: من قائمة المتصفح اختر "إضافة إلى الشاشة الرئيسية".', changePw: 'تغيير كلمة المرور',
+    attach: 'إرفاق صورة أو ملف', download: 'تحميل', uploading: 'استنى لحتى يخلص رفع الملف', tooBig: 'الملف أكبر من 10 ميغا', badType: 'نوع الملف غير مدعوم (صور، PDF، Word، Excel، CSV، نص)',
+    oldData: 'في نظام مش عم بيرد حاليًا. هاي آخر بيانات وصلت منه:',
+    aiOff: 'المساعد الذكي غير مفعّل على السيرفر (لا يوجد مفتاح API). الصفحات الكلاسيكية شغالة.',
+  },
+  en: {
+    portal: { admin: 'Administration', faculty: 'Faculty', student: 'Student' },
+    signin: 'Sign in', username: 'Username or university number', password: 'Password', enter: 'Sign in',
+    wrong: 'Wrong username or password', wrongPortal: 'This account belongs to another platform: ', demo: 'Demo accounts',
+    hello: 'Hello', ask: 'What can I do for you today?', askSub: 'Type or say your request and I will prepare it. Nothing changes until you confirm.',
+    placeholder: 'Ask anything… e.g. Which courses should I take?', send: 'Send', mic: 'Speak', listening: 'Listening…',
+    speak: 'Read replies aloud', newChat: 'New chat', chats: 'Chats', classic: 'Classic pages', pages: 'Pages', assistant: 'Assistant',
+    logout: 'Sign out', confirm: 'Confirm', cancel: 'Cancel', done: 'Done', cancelled: 'Cancelled', failed: 'Failed', pending: 'Waiting for your confirmation',
+    thinking: 'Working on it…', error: 'Something went wrong', views: 'Views', actions: 'Actions', run: 'Review',
+    show: 'Show', empty: 'No data', notifications: 'Notifications', noVoice: 'Voice input is not supported in this browser. Try Chrome or Edge, or press Win+H on Windows to dictate.',
+    voiceBlocked: 'The microphone is blocked for this site. Allow it in the browser settings (the lock icon next to the address), or press Win+H on Windows and speak.', voiceNet: 'Speech recognition is not available here. Open the link in Chrome or Edge, or press Win+H on Windows to dictate.', voiceNoMic: 'No microphone was found on this device.', voiceNone: 'I did not hear anything. Press the mic and speak right away.',
+    yes: 'Yes', no: 'No', review: 'Review the action', classicNote: 'Same permissions and the same confirmation, without chat.', role: { registrar: 'Registrar', dean: 'Dean', head: 'Department head' },
+    chooseLang: 'عربي', install: 'To install on a phone: open the browser menu and choose "Add to Home screen".', changePw: 'Change password',
+    attach: 'Attach an image or file', download: 'Download', uploading: 'Wait for the upload to finish', tooBig: 'The file is larger than 10 MB', badType: 'Unsupported file type (images, PDF, Word, Excel, CSV, text)',
+    oldData: 'A system is not answering right now. This is the last data received from it:',
+    aiOff: 'The AI assistant is not configured on the server (no API key). Classic pages still work.',
+  },
+};
+
+export const SUGGEST = {
+  ar: {
+    registrar: ['شو الحالات اللي لازم أنتبهلها اليوم؟', 'كم شعبة لازم نفتح الفصل الجاي؟', 'مين رح يتخرج وشو ناقصه؟', 'شو أصعب المواد بالكلية؟', 'اخصم 50 دينار من حمزة قاسم كإعفاء من غرامة تأخير', 'اصدر شهادة قيد للينا المصري'],
+    dean: ['كيف وضع تخصصات الكلية؟', 'مين الطلاب المتعثرين وليش؟', 'شو العلامات اللي بتستنى اعتمادي؟', 'انشر إعلان لكل الطلاب عن موعد الامتحانات'],
+    head: ['اعتمد علامات الشبكات العصبية', 'كم شعبة لازم نفتح الفصل الجاي؟', 'مين المتعثرين بتخصص الروبوتات؟', 'كيف امتلاء الشعب هالفصل؟'],
+    faculty: ['مين الطلاب المعرضين للخطر عندي؟', 'حلل نتائج شعبي', 'شو أنصح الطلاب اللي بأرشدهم؟', 'ذكّر الطلاب اللي ما سلموا الواجب الأول', 'قارن نتائجي بالفصول السابقة'],
+    student: ['بدي أرفع معدلي، شو أنسب مواد أنزلها؟', 'شو أسهل مادة إجباري جامعة ضايلة علي؟', 'قديش لازم أجيب لأوصل معدل 2.5؟', 'متى بتخرج؟', 'كيف أدائي بمواد هالفصل؟', 'بدي شهادة قيد'],
+  },
+  en: {
+    registrar: ['Which cases need my attention today?', 'How many sections should we open next semester?', 'Who will graduate and what is left for them?', 'Which courses are the hardest?', 'Deduct 50 JD from Hamza Qasem as a late-fee waiver', 'Issue an enrolment certificate for Lina Al-Masri'],
+    dean: ['How are the majors of the faculty doing?', 'Which students are struggling, and why?', 'Which grades are waiting for my approval?', 'Announce the exam schedule to all students'],
+    head: ['Approve the Neural Networks grades', 'How many sections should we open next semester?', 'Who is struggling in Robotics & AI?', 'How full are the sections this semester?'],
+    faculty: ['Which of my students are at risk?', 'Analyse the results of my sections', 'What should I advise my advisees?', 'Remind students who have not submitted Homework 1', 'Compare my results across past semesters'],
+    student: ['I want to raise my GPA. Which courses should I take?', 'Which university course left in my plan is the easiest?', 'What do I need to reach a 2.5 GPA?', 'When will I graduate?', 'How am I doing in my current courses?', 'I need an enrolment certificate'],
+  },
+};
+
+// Column names in classic views.
+export const KEY_AR = {
+  id: 'الرقم', name: 'الاسم', student: 'الطالب', student_id: 'رقم الطالب', status: 'الحالة', gpa: 'المعدل', balance_jd: 'الرصيد (دينار)', hold: 'حجز مالي',
+  financial_hold: 'حجز مالي', program: 'التخصص', level: 'المستوى', section: 'الشعبة', course: 'المادة', instructor: 'المدرّس', days: 'الأيام', time: 'الوقت', room: 'القاعة',
+  enrolled: 'المسجّلون', capacity: 'السعة', grade_status: 'حالة العلامات', title: 'العنوان', body: 'النص', author: 'الناشر', audience: 'الجمهور', date: 'التاريخ',
+  due: 'الموعد', marks: 'العلامة', submitted: 'سلّم', graded: 'مصحح', type: 'النوع', details: 'التفاصيل', office: 'الجهة', created: 'تاريخ التقديم', created_at: 'التاريخ',
+  text: 'النص', unread: 'غير مقروء', registered_hours: 'الساعات المسجّلة', remaining_hours: 'الساعات المتبقية', completed_hours: 'الساعات المنجزة', absences: 'الغيابات',
+  absence_limit: 'حد الغياب', first: 'الأول', second: 'الثاني', coursework: 'الأعمال', final: 'النهائي', total: 'المجموع', letter_if_final: 'التقدير', grade: 'التقدير',
+  score: 'العلامة', feedback: 'الملاحظات', reason: 'السبب', reasons: 'الأسباب', severity: 'الأهمية', detail: 'التفاصيل', at: 'الوقت', actor: 'المنفّذ', via: 'القناة',
+  action: 'العملية', email: 'البريد', phone: 'الهاتف', rank: 'الرتبة', department: 'القسم', credit_hours: 'الساعات', prerequisites: 'المتطلبات', sections: 'الشعب',
+  seats_left: 'مقاعد متبقية', label: 'الشعبة', problem: 'المانع', amount: 'المبلغ', description: 'البيان', ref: 'المرجع', scholarship: 'المنحة', adviser: 'المرشد',
+  semester: 'الفصل', weekday: 'اليوم', day: 'اليوم', mode: 'الطريقة', booked_by: 'محجوز لـ', topic: 'الموضوع', next_approver: 'المعتمِد التالي', your_turn: 'دورك',
+  students: 'الطلبة', missing: 'لم يسلّم', receipt: 'الإيصال', overdue: 'متأخر', ai_help: 'مساعدة الذكاء الاصطناعي', ai_help_allowed: 'مساعدة الذكاء الاصطناعي',
+  current_sections: 'الشعب الحالية', completed_courses: 'المواد المنجزة', open_requests: 'الطلبات المفتوحة', registered_hours_now: 'الساعات المسجّلة الآن',
+  free_office_hours: 'ساعات مكتبية متاحة', exams: 'الامتحانات', hall: 'القاعة', completed: 'المنجزة', current: 'الحالية', charges: 'الرسوم', payments: 'الدفعات',
+  requests: 'الطلبات', excuses: 'الأعذار', documents: 'الوثائق', code: 'الرمز', issued_at: 'تاريخ الإصدار', updated_at: 'آخر تحديث', section_id: 'الشعبة',
+  total_outstanding_jd: 'إجمالي المستحق (دينار)', plan_hours: 'ساعات الخطة', registration_open: 'التسجيل مفتوح', add_drop_open: 'السحب والإضافة مفتوح',
+  withdrawal_open: 'الانسحاب مفتوح', grade_deadline: 'آخر موعد للعلامات', grades: 'العلامات', file: 'الملف', released: 'منشورة',
+  section_or_course: 'الشعبة أو المادة', value: 'القيمة', component: 'البند', percent: 'النسبة %', kind: 'النوع', window: 'الفترة', open: 'فتح؟', on: 'تفعيل؟',
+  request_id: 'رقم الطلب', decision: 'القرار', note: 'ملاحظة', excuse_id: 'رقم العذر', absent: 'الغائبون', late: 'المتأخرون', start: 'وقت البداية',
+  query: 'بحث', has_hold: 'عليه حجز', gpa_below: 'معدل أقل من', min_balance: 'رصيد لا يقل عن', limit: 'العدد', assignment: 'الواجب',
+  download: 'تحميل', size: 'الحجم (بايت)', size_kb: 'الحجم (KB)', mime: 'النوع', origin: 'المصدر', file_id: 'رقم الملف',
+
+  requirement: 'التصنيف', hours: 'الساعات', earned: 'المنجز', registered_now: 'مسجّل الآن', left: 'المتبقي', groups: 'مجموعات الخطة', courses: 'المواد', waiting_for: 'بانتظار', category: 'التصنيف',
+  order: 'الترتيب', past_results: 'نتائج سابقة', pass_rate_percent: 'نسبة النجاح %', average_mark: 'المتوسط', high_marks_percent: 'علامات 86+ %', confidence: 'الموثوقية', my_expected_mark: 'علامتي المتوقعة',
+  my_mark_range: 'المدى المتوقع', my_pass_chance_percent: 'احتمال نجاحي %', best_open_section: 'أنسب شعبة', cannot_register_because: 'مانع التسجيل', by_instructor: 'حسب المدرّس', not_found: 'لم أجد',
+  goal: 'الهدف', planning_for: 'التخطيط لـ', when: 'لأي فصل', current_gpa: 'المعدل الحالي', expected_gpa_after: 'المعدل المتوقع بعدها', added_hours: 'ساعات مضافة', added_fee_jd: 'رسوم إضافية (دينار)', recommended: 'المواد المقترحة',
+  alternatives: 'بدائل', repeat_of_grade: 'إعادة لعلامة', gpa_effect: 'الأثر على المعدل', why: 'ليش', problems: 'موانع', must_repeat: 'مواد لازم تنعاد', needs_extra_effort: 'بدها جهد إضافي', count: 'عدد المواد', avoid_courses: 'مواد ما بدي ياها',
+  results: 'علامات متوقعة (مادة: علامة)', target_gpa: 'المعدل المستهدف', target: 'الوصول للهدف', counted_hours: 'الساعات المحسوبة', with_results: 'العلامات المفترضة', old_grade: 'العلامة القديمة', new_gpa: 'المعدل الجديد', not_understood: 'لم أفهم',
+  needed_average_points: 'معدل النقاط المطلوب', possible: 'ممكن', means_about: 'يعني تقريبًا', hours_needed_with_a_minus: 'الساعات اللازمة بمعدل A-', best_courses_to_repeat: 'أفضل مواد للإعادة', current_grade: 'العلامة الحالية',
+  gpa_if_expected: 'المعدل لو جبت المتوقع', gpa_if_b_plus: 'المعدل لو جبت B+', grading_scale: 'سلّم العلامات', hours_per_semester: 'ساعات كل فصل', semesters_after_this_one: 'فصول بعد هذا الفصل', expected_graduation: 'التخرج المتوقع',
+  do_not_delay: 'لا تأجلها', semesters: 'الفصول', not_placed: 'مواد لم توزّع', standing: 'التقدير العام', rank_in_major: 'الترتيب بالتخصص', warning: 'الإنذار', trend: 'مسار المعدل', semester_gpa: 'المعدل الفصلي', cumulative_gpa: 'المعدل التراكمي',
+  failed: 'رسوب', subject_areas: 'المجالات', area: 'المجال', compared_to_my_level: 'مقارنة بمستواي', current_courses: 'مواد هذا الفصل', marks_so_far: 'العلامات لحد الآن', expected_total: 'المجموع المتوقع', pass_chance_percent: 'احتمال النجاح %', needed_in_final: 'المطلوب بالنهائي',
+  method: 'الطريقة', marks_learned_from: 'علامات تعلّم منها', test_on_hidden_marks: 'اختبار على علامات مخفية', marks_tested: 'علامات للاختبار', average_error_marks: 'متوسط الخطأ (علامة)', error_if_using_course_average_only: 'الخطأ لو اعتمدنا متوسط المادة بس', privacy: 'الخصوصية', data: 'البيانات',
+  rules: 'التعليمات', article: 'المادة القانونية', rule: 'النص', source: 'المصدر', expected_average: 'المتوسط المتوقع', expected_pass_percent: 'النجاح المتوقع %', likely_to_fail: 'الأقرب للرسوب', weakest_part: 'أضعف تقييم', past_course_average: 'متوسط المادة سابقًا', past_pass_rate_percent: 'نسبة النجاح سابقًا %',
+  assessments: 'التقييمات', assessment: 'التقييم', average_percent: 'المتوسط %', risk: 'الخطورة', suggested_next_semester: 'اقتراح للفصل القادم', only_at_risk: 'المعرّضين للخطر بس', course_average_all: 'متوسط المادة عند الجميع', by_semester: 'حسب الفصل',
+  majors: 'التخصصات', average_gpa: 'متوسط المعدل', under_2: 'تحت 2.00', honours_3_5: '3.5 فأعلى', expected_graduates: 'متوقع تخرجهم', average_load: 'متوسط العبء', semesters_left: 'فصول متبقية لرفع المعدل', difficulty: 'الصعوبة',
+  section_size: 'حجم الشعبة', students_who_need_it: 'طلاب بحاجتها', graduating_soon: 'قريبين من التخرج', expected_repeats: 'إعادات متوقعة', suggested_sections: 'شعب مقترحة', open_now: 'المفتوح الآن', max_remaining: 'أقصى ساعات متبقية', obstacles: 'عوائق', remaining_courses: 'المواد المتبقية', repeat: 'إعادة لرفع العلامة؟',
+};
+
+// Choices in forms.
+export const ENUM_AR = {
+  university_compulsory: 'إجباري جامعة', university_elective: 'اختياري جامعة', faculty_compulsory: 'إجباري كلية', major_compulsory: 'إجباري تخصص', major_elective: 'اختياري تخصص',
+  passed: 'منجزة', registered: 'مسجّلة', available: 'متاحة', locked: 'مقفلة', raise_gpa: 'رفع المعدل', easiest: 'الأسهل', graduate_fast: 'التخرج أسرع', balanced: 'متوازن', now: 'الآن', next_semester: 'الفصل القادم',
+  Sun: 'الأحد', Mon: 'الإثنين', Tue: 'الثلاثاء', Wed: 'الأربعاء', Thu: 'الخميس',
+};
