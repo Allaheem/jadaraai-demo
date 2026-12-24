@@ -309,3 +309,5 @@ th{background:rgba(10,10,10,.035)!important}td{border-bottom-color:rgba(10,10,10
 .brand i::after{display:none!important}
 .phone .brand i{width:28px!important;height:24px!important}
 .msg.md{white-space:normal;max-width:100%}.msg.md p{margin:0 0 8px}.msg.md p:last-child{margin-bottom:0}.msg.md ul{margin:4px 0 8px;padding-inline-start:20px}.msg.md .scroll{margin:6px 0 10px}.msg.md table{font-size:13px}.msg.md .attc{margin-top:8px}
+.lform{display:flex;flex-direction:column;gap:10px;margin:0}.lform input{width:100%}.lerr{color:var(--bad,#b91c1c);margin:0}
+.linkish{background:none;border:0;padding:4px 0;font:inherit;text-align:start;cursor:pointer;color:inherit;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.linkish.on{font-weight:600}.mic.on{background:var(--ink);color:var(--bg)}
