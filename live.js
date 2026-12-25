@@ -3,7 +3,7 @@
 // Loaded after files.js and before boot.js.
 const JAI_READY=(function(){
  const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
- return load('engine/sql-wasm.js').then(()=>load('engine/engine.js?v=11')).then(()=>JadarEngine.init('engine/sql-wasm.wasm'))})();
+ return load('engine/sql-wasm.js').then(()=>load('engine/engine.js?v=12')).then(()=>JadarEngine.init('engine/sql-wasm.wasm'))})();
 const LOGKEY='jai_demo_log_v1';
 const logLen=()=>{try{return (JSON.parse(localStorage.getItem(LOGKEY)||'[]')||[]).length}catch(e){return 0}};
 
