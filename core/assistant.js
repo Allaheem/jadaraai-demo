@@ -41,20 +41,22 @@ const TOOL = {
   update_contact: (a, x, u) => ['profile.save', { phone: a.phone, email: x.get('SELECT email FROM students WHERE id=?', u.personId).email }],
 };
 // Everyday names people use for things the catalogue names differently.
-const ALIAS = [[/المدمجة|المدمجه/g, 'المضمنة'], [/العصبية(?= |$)|العصبيه/g, 'العصبونية']];
+const ALIAS = [[/(اللي|الي|يلي) (بخطر|بالخطر|في خطر|عندهم خطر)/g, 'المعرضين للخطر'], [/المدمجة|المدمجه/g, 'المضمنة'], [/العصبية(?= |$)|العصبيه/g, 'العصبونية']];
 const READ_ROLES = { finance_overview: ['finance', 'registrar', 'president'], audit_log: ['sysadmin', 'registrar', 'president'] };
 C.TOOL_OPS = TOOL;
+// The answer is in the language of the question. One or two English words, such as a term or a course number, keep the language of the screen.
+C.langOf = (text, screen) => (/[\u0620-\u064a]/.test(text || '') ? 'ar' : (String(text || '').match(/[a-z]{2,}/gi) || []).length > 2 ? 'en' : screen === 'en' ? 'en' : 'ar');
 
 const say = (o, lang) => (lang === 'en' ? o.en : o.ar ?? o.en);
 const touch = (a, b) => a === b || (a.length > 2 && b.length > 2 && (a.includes(b) || b.includes(a)));
 
 // "Where is…" and "how do I…" are answered from the system map.
 // People ask with everyday verbs ("كيف بصدر", "وين بقدّم"); the buttons are named with nouns. Both are turned into one idea first.
-const IDEAS = [['send', /^(ب|ا|ن|ي)?(قدم|قد|بعت|رسل)$|^(ارسال|تقديم|send|submit|hand)$/], ['give', /^(ب|ا|ن|ي)?سلم$|^تسليم$/], ['issue', /^(ب|ا|ن|ي)?(صدر|طلع|طالع)$|^(اصدار|issue|print)$/], ['register', /^(ب|ا|ن|ي)?سجل$|^(تسجيل|register|enrol)/], ['pay', /^(ب|ا|ن|ي)?دفع$|^(دفعه|pay|payment)$/], ['book', /^(ب|ا|ن|ي)?حجز$|^book$/], ['publish', /^(ب|ا|ن|ي)?(نشر|نزل)$|^publish$/], ['change', /^(ب|ا|ن|ي)?(غير|عدل)$|^(تغيير|تعديل|change|edit)$/], ['open', /^(ب|ا|ن|ي)?فتح$|^open$/], ['approve', /^(ب|ا|ن|ي)?(عتمد|وافق)$|^(اعتماد|موافق|موافقه|approve)$/], ['mark', /^(ب|ا|ن|ي)?(صحح|رصد)$|^(تصحيح|grade)$/], ['add', /^(ب|ا|ن|ي)?ضيف$|^(اضافه|اضاف|add)$/], ['remove', /^(ب|ا|ن|ي)?(حذف|لغي|شيل)$|^(الغاء|cancel|delete|remov)$/], ['course', /^(ماده|مواد|مساق|course)$/], ['plan', /^(خطه|خطت|خطتي|plan)$/], ['lecture', /^(محاضره|محاضر|lecture)$/], ['make', /^(ب|ا|ن|ي)?(عمل|نشئ)$|^(انشاء|creat|create|make)$/]];
+const IDEAS = [['send', /^(ب|ا|ن|ي)?(قدم|قد|بعت|رسل)$|^(ارسال|تقديم|send|submit|hand)$/], ['give', /^(ب|ا|ن|ي)?سلم$|^تسليم$/], ['issue', /^(ب|ا|ن|ي)?(صدر|طلع|طالع)$|^(اصدار|issue|print)$/], ['register', /^(ب|ا|ن|ي)?سجل$|^(تسجيل|register|enrol)/], ['pay', /^(ب|ا|ن|ي)?دفع$|^(دفعه|pay|payment)$/], ['book', /^(ب|ا|ن|ي)?حجز$|^book$/], ['publish', /^(ب|ا|ن|ي)?(نشر|نزل)$|^publish$/], ['change', /^(ب|ا|ن|ي)?(غير|عدل)$|^(تغيير|تعديل|change|edit)$/], ['open', /^(ب|ا|ن|ي)?فتح$|^open$/], ['approve', /^(ب|ا|ن|ي)?(عتمد|وافق)$|^(اعتماد|موافق|موافقه|approve)$/], ['mark', /^(ب|ا|ن|ي)?(صحح|رصد)$|^(تصحيح|grade)$/], ['add', /^(ب|ا|ن|ي)?ضيف$|^(اضافه|اضاف|add)$/], ['remove', /^(ب|ا|ن|ي)?(حذف|لغي|شيل)$|^(الغاء|cancel|delete|remov)$/], ['course', /^(ماده|مواد|مساق|course)$/], ['plan', /^(خطه|خطت|خطتي|plan)$/], ['lecture', /^(محاضره|محاضر|lecture)$/], ['report', /^(تقرير|تقارير|report)$/], ['make', /^(ب|ا|ن|ي)?(عمل|نشئ)(ل?ي)?$|^(انشاء|creat|create|make)$/]];
 const VERBS = new Set(['send', 'give', 'issue', 'register', 'pay', 'book', 'publish', 'change', 'open', 'approve', 'mark', 'add', 'remove', 'make']);
 const idea = (w) => (IDEAS.find(([, r]) => r.test(w)) || [w])[0];
 // Things people call by another name than the button that handles them.
-const ALSO = { 'doc.issue': 'كشف علامات اثبات طالب حسن سيره وثيقه شهاده transcript certificate letter document', 'request.send': 'كشف علامات رسمي اثبات طالب حسن سيره تاجيل فصل شكوى اقتراح اعتراض transcript certificate complaint postpone objection', 'content.publish': 'محاضره سلايدات ملف lecture slides', 'register.override': 'استثناء exception', 'fees.pay': 'رسوم قسط fees', 'register.add': 'ماده course شعبه', 'submission.grade': 'واجب واجبات homework assignment', 'account.password': 'كلمه المرور السر password' };
+const ALSO = { 'doc.issue': 'كشف علامات اثبات طالب حسن سيره وثيقه شهاده transcript certificate letter document', 'request.send': 'كشف علامات رسمي اثبات طالب حسن سيره تاجيل فصل شكوى اقتراح اعتراض transcript certificate complaint postpone objection', 'content.publish': 'محاضره سلايدات ملف lecture slides', 'register.override': 'استثناء exception', 'fees.pay': 'رسوم قسط fees', 'register.add': 'ماده course شعبه', 'submission.grade': 'واجب واجبات homework assignment', 'schedule.build': 'timetable schedule', 'plan.path': 'خطه تخرج graduation', 'event.join': 'نشاط انشطه فعاليه activity event', 'event.add': 'نشاط فعاليه activity event', 'section.ask': 'غير قاعه وقت محاضره change room time', 'account.password': 'كلمه المرور السر password' };
 C.guide = (user, text) => {
   const words = C.text.words(text).map(C.text.norm);
   if (!words.some((w) => ['كيف', 'وين', 'شلون', 'where', 'how', 'فين', 'الطريقه', 'خطوات'].includes(w))) return null;
@@ -64,7 +66,7 @@ C.guide = (user, text) => {
   return best && best.s >= 0.62 ? best.o : null;
 };
 const guideText = (user, o, lang) => {
-  const at = o.at.find((r) => r.startsWith(user.role + '/')) || o.at[0], en = lang === 'en', need = Object.entries(o.in).filter(([, r]) => r.includes('!')).map(([k]) => say(C.FIELD[k] || T(k), lang)), i = en ? 0 : 1;
+  const at = o.at.find((r) => r.startsWith(user.role + '/')) || o.at[0], en = lang === 'en', need = Object.entries(o.in).filter(([k, r]) => k !== 'id' && r.includes('!')).map(([k]) => say(C.FIELD[k] || T(k), lang)), i = en ? 0 : 1;
   const l = [en ? `**${o.t[0]}** is on: ${C.pageTitle(at).en}.` : `**${o.t[1]}** موجود بـ: ${C.pageTitle(at).ar}.`];
   if (need.length) l.push((en ? 'It needs: ' : 'بده: ') + need.join(en ? ', ' : '، ') + '.');
   if (o.does) l.push(o.does[i] + '.');
@@ -75,13 +77,13 @@ const guideText = (user, o, lang) => {
 
 // Rows of a confirmation card built from an operation's own input.
 C.cardRows = (x, op, input, lang) => Object.entries(input).filter(([, v]) => v != null && v !== '' && !(Array.isArray(v) && !v.length)).map(([k, v]) => {
-  let t = v; if (k === 'assignment') t = R.asg(x, v).title; else if (k === 'section') { const s = R.sec(x, v); t = `${lang === 'en' ? s.name : s.name_ar || s.name} (${s.short})`; } else if (k === 'sections') t = v.map((id) => R.sec(x, id).short).join(', '); else if (k === 'file') t = v.name || x.get('SELECT name FROM blobs WHERE id=?', v.id)?.name || v.id; else if (k === 'marks') t = `${Object.keys(v).length}`; else if (typeof v === 'object') t = JSON.stringify(v);
-  return [say(C.FIELD[k] || T(k), lang), String(t).slice(0, 160)];
+  let t = v; if (k === 'days' && lang !== 'en') t = C.daysAr(v); else if (k === 'id' && op.name?.startsWith('event.')) { const e = x.get('SELECT * FROM events WHERE id=?', v); t = e ? (lang === 'en' ? e.title : e.title_ar || e.title) : v; } else if (k === 'quiz') t = x.get('SELECT title FROM quizzes WHERE id=?', v)?.title || v; else if (k === 'program') { const p = x.get('SELECT * FROM programs WHERE code=?', v); t = lang === 'en' ? p?.name : p?.name_ar; } else if (k === 'assignment') t = R.asg(x, v).title; else if (k === 'section') { const s = R.sec(x, v); t = `${lang === 'en' ? s.name : s.name_ar || s.name} (${s.short})`; } else if (k === 'sections') t = v.map((id) => R.sec(x, id).short).join(', '); else if (k === 'file') t = v.name || x.get('SELECT name FROM blobs WHERE id=?', v.id)?.name || v.id; else if (k === 'marks') t = `${Object.keys(v).length}`; else if (typeof v === 'object') t = JSON.stringify(v);
+  return [say(k === 'id' && op.name?.startsWith('event.') ? T('Activity', 'النشاط') : C.FIELD[k] || T(k), lang), String(t).slice(0, 160)];
 });
 
 C.Assistant = class {
   constructor({ db, engine }) {
-    this.db = db; this.engine = engine; this.queue = Promise.resolve(); this.links = new Map(); this.prepared = []; const me = this;
+    this.db = db; this.engine = engine; this.queue = Promise.resolve(); this.links = new Map(); this.prepared = []; this.asked = new Map(); const me = this;
     if (engine) Object.keys(TOOL).forEach((name) => {
       const t = engine.getTool(name); if (!t) return; const first = t.prepare;
       t.prepare = function (ctx, input) {
@@ -110,7 +112,7 @@ C.Assistant = class {
     return this.db.run('INSERT INTO pending_actions (user_id,conversation_id,tool,input_json,summary_json,via) VALUES (?,?,?,?,?,?)', user.id, conv, 'core:' + op, JSON.stringify(input), JSON.stringify(s), 'assistant').id;
   }
 
-  ask(user, { text, lang, conversation, files }) { return this.alone(() => this.answer(user, String(text || '').trim().slice(0, 4000), lang === 'en' ? 'en' : 'ar', conversation, Array.isArray(files) ? files.slice(0, 5) : [])); }
+  ask(user, { text, lang, conversation, files }) { return this.alone(() => this.answer(user, String(text || '').trim().slice(0, 4000), C.langOf(text, lang), conversation, Array.isArray(files) ? files.slice(0, 5) : [])); }
   async answer(user, text, lang, conv, files) {
     const db = this.db, en = lang === 'en', x = C.context(db, user, 'assistant'); this.user = user;
     if (!text && !files.length) C.stop('Write something first', 'اكتب إشي أول');
@@ -121,16 +123,19 @@ C.Assistant = class {
     add('user', text, { files: att.map(ref) });
     const done = () => { db.run('UPDATE conversations SET updated_at=? WHERE id=?', x.now, conv); return { conversation: conv, items: out }; };
 
-    const special = att.length ? this.withFiles(user, text, lang, att) : this.wants(user, text, lang) || this.study(user, text, lang);
-    if (special) { add('assistant', special.text); if (special.op) { try { add('action', null, { action: this.prepare(user, conv, special.op, special.input, lang) }); } catch (e) { if (!(e instanceof C.Stop)) throw e; add('assistant', say(e, lang)); } } if (special.page) add('links', JSON.stringify([special.page])); return done(); }
+    const special = att.length ? this.withFiles(user, text, lang, att) : this.wants(user, text, lang) || this.study(user, text, lang) || this.direct(user, text, lang, conv);
+    if (special) {
+      // The operation is checked first: when it is refused, only the reason is said.
+      let card = null, no = null; if (special.op) try { card = this.prepare(user, conv, special.op, special.input, lang); } catch (e) { if (!(e instanceof C.Stop)) throw e; no = say(e, lang); }
+      add('assistant', no || special.text); if (card) add('action', null, { action: card }); if (special.page) add('links', JSON.stringify([special.page])); return done(); }
     const how = C.guide(user, text); if (how) { const a = guideText(user, how, lang); add('assistant', a.text); add('links', JSON.stringify([a.page])); return done(); }
     if (!this.engine) { add('assistant', en ? 'The language model is not loaded.' : 'نموذج اللغة مش محمّل.'); return done(); }
 
     this.prepared = []; await this.engine.signInAs(user.role, user.personId, user.role);
-    const r = await this.engine.handle('POST', '/chat', { message: ALIAS.reduce((t, [a, b]) => t.replace(a, b), text), lang, conversation_id: this.links.get(conv) }, user.role);
+    const r = await this.engine.handle('POST', '/chat', { message: C.writtenDate(ALIAS.reduce((t, [a, b]) => t.replace(a, b), text), x.today), lang, conversation_id: this.links.get(conv) }, user.role);
     if (r.status !== 200) { add('assistant', en ? 'I could not answer that. Try other words.' : 'ما قدرت أجاوب. جرّب كلمات ثانية.'); return done(); }
-    this.links.set(conv, r.body.conversation_id); add('assistant', r.body.reply);
-    (r.body.actions || []).forEach((a, i) => { const p = this.prepared[i]; if (!p) return; const o = C.OPS.get(p.op); const s = { label: a.label, rows: a.rows, op: p.op, input: p.input, page: (o.shows.concat(o.at).find((q) => q.startsWith(user.role + '/')) || '').split('/')[1] || null }; db.run("UPDATE pending_actions SET summary_json=?, conversation_id=?, via='assistant' WHERE id=?", JSON.stringify(s), conv, a.id); add('action', null, { action: a.id }); });
+    this.links.set(conv, r.body.conversation_id); add('assistant', en ? r.body.reply : C.daysInArabic(r.body.reply));
+    (r.body.actions || []).forEach((a, i) => { const p = this.prepared[i]; if (!p) return; const o = C.OPS.get(p.op); const s = { label: a.label, rows: en ? a.rows : a.rows.map(([k, v]) => [k, C.TYPE_AR[v] || C.daysInArabic(v)]), op: p.op, input: p.input, page: (o.shows.concat(o.at).find((q) => q.startsWith(user.role + '/')) || '').split('/')[1] || null }; db.run("UPDATE pending_actions SET summary_json=?, conversation_id=?, via='assistant' WHERE id=?", JSON.stringify(s), conv, a.id); add('action', null, { action: a.id }); });
     const made = []; for (const f of r.body.files || []) { const t = await this.engine.fileText(f.id); if (t == null) continue; const id = C.putFile(x, { name: f.name, bytes: new TextEncoder().encode(t), text: t, origin: 'assistant' }, 'mine'); made.push(ref(db.get('SELECT id,name,size,mime FROM blobs WHERE id=?', id))); }
     if (made.length) add('files', null, { files: made });
     return done();
@@ -160,6 +165,11 @@ C.Assistant = class {
     if (C.text.sentences(body).length < 2) return { text: en ? `I saved **${f.name}**, but it has no text I can read. You can attach it to a submission or a request.` : `حفظت **${f.name}**، بس ما فيه نص بقدر أقرأه. بتقدر ترفقه مع تسليم أو طلب.`, page: 'files' };
     return { text: studyText(text, body, f.name, lang) };
   }
+  // An answer to "Which section?" is short, so it is read together with the request that led to the question.
+  direct(user, text, lang, conv) {
+    const run = (t) => { try { return C.direct(this.db, user, t, lang); } catch (e) { if (!(e instanceof C.Stop)) throw e; return { text: say(e, lang) }; } }, before = this.asked.get(conv); this.asked.delete(conv);
+    let r = run(text); if (!r && before && text.length < 90) { r = run(before + ' ' + text); if (r?.ask) r = null; } if (r?.ask) this.asked.set(conv, text); return r;
+  }
   // Study requests about one of the student's own courses.
   study(user, text, lang) {
     if (user.role !== 'student' || !/(لخص|ملخص|تلخيص|summar|بطاقات|flash ?card|اختبرني|امتحنّ?ي|quiz me|practice question|اسئله تدريب|أسئلة تدريب|مصطلحات|key terms)/i.test(text)) return null;
@@ -179,7 +189,8 @@ C.Assistant = class {
     return { card: this.card(a.id), result: r };
   }
 };
-const EXAM = { en: 'Your exam is running now, so I cannot help with studying. I can help again when it ends. Good luck!', ar: 'امتحانك شغّال هلأ، فما بقدر أساعدك بالدراسة. برجع أساعدك لما يخلص. بالتوفيق!' };
+const EXAM = C.EXAM_TEXT = { en: 'Your exam is running now, so I cannot help with studying. I can help again when it ends. Good luck!', ar: 'امتحانك شغّال هلأ، فما بقدر أساعدك بالدراسة. برجع أساعدك لما يخلص. بالتوفيق!' };
+C.pickBy = pickBy; C.say = say;
 function pickBy(l, text, label) { const q = C.text.terms(ALIAS.reduce((t, [a, b]) => t.replace(a, b), text)); let best = null, two = false; l.forEach((o) => { const t = new Set(C.text.terms(label(o))); const digits = String(label(o)).match(/\d{6}(-\d+)?/g) || []; const s = q.filter((w) => [...t].some((v) => touch(v, w))).length + digits.filter((d) => text.includes(d)).length * 3; if (!s) return; if (!best || s > best.s) { best = { s, o }; two = false; } else if (s === best.s && (o.section_id || o.id) !== (best.o.section_id || best.o.id)) two = true; }); return best && !two ? best.o : l.length === 1 ? l[0] : null; }
 function studyText(ask, body, name, lang) {
   const en = lang === 'en', t = C.text;
